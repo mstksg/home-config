@@ -216,17 +216,37 @@ let
     };
     meta.homepage = "https://github.com/rupurt/vim-mql5";
   };
+    # Answers the LSP handshake with no capabilities, so coc.nvim sees a
+    # working server instead of a failed launch. See the script for why.
+    lsp-null-server =
+      pkgs.writers.writePython3Bin "lsp-null-server" { flakeIgnore = [ "E501" ]; }
+        (builtins.readFile ./lsp-null-server.py);
+
+    # Resolution happens per launch, not at build time: haskell-language-server
+    # usually comes from a project shell, so whether it exists depends on where
+    # vim was started.
     haskell-language-server-wrapper-2 =
       pkgs.writeShellScriptBin "haskell-language-server-wrapper-2" ''
         if command -v haskell-language-server &> /dev/null
         then
-          haskell-language-server "$@"
+          exec haskell-language-server "$@"
         elif command -v haskell-language-server-wrapper &> /dev/null
         then
-          haskell-language-server-wrapper "$@"
+          exec haskell-language-server-wrapper "$@"
         else
-          echo "Neither haskell-language-server nor haskell-language-server-wrapper found."
-          exit 1
+          # Pass the reason, not "$@": those arguments are for the real server.
+          exec ${lsp-null-server}/bin/lsp-null-server \
+            "haskell: neither haskell-language-server nor haskell-language-server-wrapper on PATH (cwd $PWD)"
+        fi
+      '';
+    purescript-language-server-wrapper =
+      pkgs.writeShellScriptBin "purescript-language-server-wrapper" ''
+        if command -v purescript-language-server &> /dev/null
+        then
+          exec purescript-language-server "$@"
+        else
+          exec ${lsp-null-server}/bin/lsp-null-server \
+            "purescript: purescript-language-server not on PATH (cwd $PWD)"
         fi
       '';
 in
@@ -253,6 +273,7 @@ in
       nil
       ormolu
       prettier
+      purescript-language-server-wrapper
       shfmt
       treefmt
       typstyle
@@ -325,7 +346,7 @@ in
               };
             };
             purescript = {
-              command = "purescript-language-server";
+              command = "purescript-language-server-wrapper";
               args = [ "--stdio" ];
               filetypes = [ "purescript" ];
               "trace.server" = "off";
