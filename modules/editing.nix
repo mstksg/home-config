@@ -204,6 +204,7 @@ let
       " codeLens text
       hi CocCodeLens term=bold cterm=italic ctermfg=242 gui=italic guifg=#555555
     '';
+    mdx-syntax = simplePlugin "mdx-syntax" (builtins.readFile ./mdx-syntax.vim);
   };
   vim-mql5 = pkgs.vimUtils.buildVimPlugin {
     pname = "vim-mql5";
@@ -404,6 +405,7 @@ in
           syntastic
           tagbar
           utilPlugins.coc-bindings
+          utilPlugins.mdx-syntax
           utilPlugins.vimfile-locations
           vim-airline
           vim-airline-themes
@@ -610,6 +612,24 @@ in
           let g:airline_powerline_fonts = 0
 
           let g:pandoc#formatting#mode='h'
+
+          " Fenced code blocks highlight only for languages named here.
+          let g:markdown_fenced_languages = [
+            \ 'bash=sh',
+            \ 'c',
+            \ 'cpp',
+            \ 'dhall',
+            \ 'haskell',
+            \ 'javascript',
+            \ 'js=javascript',
+            \ 'json',
+            \ 'nix',
+            \ 'python',
+            \ 'sh',
+            \ 'typescript',
+            \ 'ts=typescript',
+            \ 'yaml',
+            \ ]
 
           autocmd FileType ledger setlocal commentstring=;\ %s
           autocmd FileType cabal setlocal foldmethod=indent
