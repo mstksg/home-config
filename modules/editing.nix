@@ -205,6 +205,10 @@ let
       hi CocCodeLens term=bold cterm=italic ctermfg=242 gui=italic guifg=#555555
     '';
     mdx-syntax = simplePlugin "mdx-syntax" (builtins.readFile ./mdx-syntax.vim);
+    dhall-syntax = pkgs.vimUtils.buildVimPlugin {
+      name = "dhall-syntax";
+      src = pkgs.writeTextDir "after/syntax/dhall.vim" (builtins.readFile ./dhall-syntax.vim);
+    };
   };
   vim-mql5 = pkgs.vimUtils.buildVimPlugin {
     pname = "vim-mql5";
@@ -405,6 +409,7 @@ in
           syntastic
           tagbar
           utilPlugins.coc-bindings
+          utilPlugins.dhall-syntax
           utilPlugins.mdx-syntax
           utilPlugins.vimfile-locations
           vim-airline
