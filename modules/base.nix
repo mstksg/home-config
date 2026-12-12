@@ -174,8 +174,8 @@ in
         # '';
 
         ".haskeline".text = ''
-          maxHistorySize: Nothing
-          historyDuplicates: IgnoreConsecutive
+          maxHistorySize: Just 10000
+          historyDuplicates: IgnoreAll
           editMode: Vi
         '';
       };
