@@ -174,7 +174,7 @@ in
         # '';
 
         ".haskeline".text = ''
-          maxHistorySize: Just 10000
+          maxHistorySize: Just 1000000
           historyDuplicates: IgnoreAll
           editMode: Vi
         '';
