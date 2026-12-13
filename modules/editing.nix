@@ -324,7 +324,7 @@ in
           git.addGBlameToVirtualText = true;
           semanticTokens = {
             enable = true;
-            filetypes = [ "c" "cpp" "haskell" "nix" "purescript" "dhall" "bash" "typst" ];
+            filetypes = [ "c" "cpp" "nix" "purescript" "dhall" "bash" "typst" ];
           };
           prettier.formatterPriority = -1;
           languageserver = {
@@ -337,6 +337,7 @@ in
                 haskell = {
                   formattingProvider = "fourmolu";
                   plugin.fourmolu.config.external = true;
+                  plugin.explicit-fields.inlayHintsOn = false;
                 };
               };
             };
