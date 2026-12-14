@@ -399,6 +399,8 @@ in
           bind-key h select-pane -L
           bind-key l select-pane -R
 
+          bind-key Z resize-pane -Z
+
           bind-key C-a last-window
           bind-key a send-prefix
 

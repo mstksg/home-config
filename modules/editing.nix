@@ -611,6 +611,19 @@ in
           endfunction
           command! -nargs=? Underline call s:Underline(<q-args>)
 
+          function! s:ZoomToggle() abort
+            if exists('t:zoomed') && t:zoomed
+              execute t:zoom_winrestcmd
+              let t:zoomed = 0
+            else
+              let t:zoom_winrestcmd = winrestcmd()
+              resize
+              vertical resize
+              let t:zoomed = 1
+            endif
+          endfunction
+          nnoremap <silent> <C-w>Z :call <SID>ZoomToggle()<CR>
+
           " plugin options
           let g:airline_theme='solarized'
           let g:airline_solarized_bg = 'dark'
