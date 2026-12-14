@@ -623,6 +623,10 @@ in
             endif
           endfunction
           nnoremap <silent> <C-w>Z :call <SID>ZoomToggle()<CR>
+          augroup ZoomToggleAuto
+            autocmd!
+            autocmd WinLeave * if get(t:, 'zoomed', 0) | call <SID>ZoomToggle() | endif
+          augroup END
 
           " plugin options
           let g:airline_theme='solarized'
